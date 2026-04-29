@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}About — FreshMart{% endblock %}
+{% block content %}
+
+<div class="about-hero">
+  <div style="max-width:700px;margin:0 auto">
+    <h1>About FreshMart</h1>
+    <p style="font-size:1.1rem;opacity:0.9;line-height:1.8">We're on a mission to make fresh, healthy groceries accessible to everyone — at prices that make sense.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:60px">
+    <div>
+      <h2 class="section-title">Our <span>Story</span></h2>
+      <p style="color:var(--muted);line-height:1.8;margin-top:16px">Founded in 2019, FreshMart started as a small local market with a big dream — to connect communities with the freshest produce while supporting local farmers.</p>
+      <p style="color:var(--muted);line-height:1.8;margin-top:12px">Today, we serve over 50,000 happy customers across the region, offering thousands of products from trusted local and international brands.</p>
+    </div>
+    <div style="background:linear-gradient(135deg,var(--green-dark),var(--green));border-radius:var(--radius);padding:48px;color:white;text-align:center">
+      <div style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:900">5+</div>
+      <div>Years of Fresh Service</div>
+      <div style="margin-top:20px;font-family:'Playfair Display',serif;font-size:2rem;font-weight:900">50K+</div>
+      <div>Happy Customers</div>
+    </div>
+  </div>
+
+  <h2 class="section-title" style="text-align:center;margin-bottom:36px">What We <span>Offer</span></h2>
+  <div class="features-grid">
+    <div class="feature-card"><div class="icon">🌱</div><h3>Farm Fresh</h3><p>Direct from local farms to your table. We source daily to guarantee maximum freshness.</p></div>
+    <div class="feature-card"><div class="icon">🚚</div><h3>Fast Delivery</h3><p>Same-day and next-day delivery available across all major areas. Track your order live.</p></div>
+    <div class="feature-card"><div class="icon">🔒</div><h3>Secure Shopping</h3><p>Your personal data is protected with industry-standard encryption and privacy practices.</p></div>
+    <div class="feature-card"><div class="icon">🤝</div><h3>Community First</h3><p>We partner with 200+ local farmers and small businesses to support our community.</p></div>
+  </div>
+</div>
+
+{% endblock %}

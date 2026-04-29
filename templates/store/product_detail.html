@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} — FreshMart{% endblock %}
+{% block content %}
+
+<div class="page-container">
+  <div style="margin-bottom:20px">
+    <a href="{% url 'products' %}" style="color:var(--green);text-decoration:none;font-size:0.9rem">← Back to Shop</a>
+  </div>
+
+  <div class="product-detail">
+    <div>
+      <div class="product-detail-img">
+        {% if product.image_url %}<img src="{{ product.image_url }}" alt="{{ product.name }}">{% else %}🛒{% endif %}
+      </div>
+    </div>
+    <div>
+      <div class="detail-category">{{ product.category.icon }} {{ product.category.name }}</div>
+      <h1 class="detail-title">{{ product.name }}</h1>
+      {% if product.in_stock %}
+        <span class="stock-badge in-stock">✓ In Stock ({{ product.stock }} available)</span>
+      {% else %}
+        <span class="stock-badge out-stock">✗ Out of Stock</span>
+      {% endif %}
+      <div class="detail-price">
+        ${{ product.price }}
+        {% if product.original_price %}
+          <span style="font-size:1.2rem;color:var(--muted);text-decoration:line-through;font-weight:400">${{ product.original_price }}</span>
+          <span style="background:var(--red);color:white;font-size:0.75rem;padding:4px 10px;border-radius:20px;font-weight:600;margin-left:8px">-{{ product.discount_percent }}% OFF</span>
+        {% endif %}
+      </div>
+      <p style="color:var(--muted);line-height:1.8;margin-bottom:32px">{{ product.description }}</p>
+      {% if product.in_stock %}
+      <a href="{% url 'add_to_cart' product.id %}" class="btn-primary" style="font-size:1rem;padding:16px 40px">🛒 Add to Cart</a>
+      {% endif %}
+      <div style="margin-top:28px;padding:20px;background:var(--cream);border-radius:12px;border:1px solid var(--border)">
+        <p style="font-size:0.85rem;color:var(--muted)">🚚 <strong>Free delivery</strong> on orders over $50</p>
+        <p style="font-size:0.85rem;color:var(--muted);margin-top:6px">♻️ <strong>Eco packaging</strong> on all orders</p>
+      </div>
+    </div>
+  </div>
+
+  {% if related %}
+  <div style="margin-top:64px">
+    <h2 class="section-title" style="margin-bottom:28px">You might also <span>like</span></h2>
+    <div class="products-grid">
+      {% for p in related %}
+      <div class="product-card">
+        <a href="{% url 'product_detail' p.slug %}">
+          <div class="product-img">{% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }}">{% else %}🛒{% endif %}</div>
+        </a>
+        <div class="product-body">
+          <a href="{% url 'product_detail' p.slug %}" class="product-name">{{ p.name }}</a>
+          <div class="product-price-row">
+            <span class="price">${{ p.price }}</span>
+            {% if p.in_stock %}<a href="{% url 'add_to_cart' p.id %}" class="add-btn">+ Add</a>{% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

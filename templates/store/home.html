@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block title %}FreshMart — Fresh Groceries Delivered{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Fresh. Fast. <em>Affordable.</em> Groceries at Your Door.</h1>
+      <p>Discover thousands of fresh products from local farms and trusted brands. Shop smarter, live fresher — every single day.</p>
+      <div class="hero-btns">
+        <a href="{% url 'products' %}" class="btn-primary">Shop Now →</a>
+        <a href="{% url 'about' %}" class="btn-outline">Learn More</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">5K+</div><div class="stat-label">Products</div></div>
+        <div class="stat"><div class="stat-num">50K+</div><div class="stat-label">Happy Customers</div></div>
+        <div class="stat"><div class="stat-num">99%</div><div class="stat-label">Fresh Guarantee</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">🥦<p>Organic Veggies</p></div>
+      <div class="hero-card">🍎<p>Fresh Fruits</p></div>
+      <div class="hero-card">🥛<p>Dairy & Eggs</p></div>
+      <div class="hero-card">🍞<p>Bakery Fresh</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="section">
+  <div class="section-header">
+    <h2 class="section-title">Shop by <span>Category</span></h2>
+    <a href="{% url 'products' %}" class="view-all">View all →</a>
+  </div>
+  <div class="categories-grid">
+    {% for category in categories %}
+    <a href="{% url 'products' %}?category={{ category.slug }}" class="category-pill">
+      <span class="emoji">{{ category.icon }}</span> {{ category.name }}
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+{% if featured %}
+<div class="section" style="padding-top:0">
+  <div class="section-header">
+    <h2 class="section-title">Featured <span>Products</span></h2>
+    <a href="{% url 'products' %}" class="view-all">View all →</a>
+  </div>
+  <div class="products-grid">
+    {% for product in featured %}
+    <div class="product-card">
+      {% if product.is_on_sale %}<div class="product-badge">-{{ product.discount_percent }}%</div>{% endif %}
+      <a href="{% url 'product_detail' product.slug %}">
+        <div class="product-img">
+          {% if product.image_url %}
+            <img src="{{ product.image_url }}" alt="{{ product.name }}">
+          {% else %}🛒{% endif %}
+        </div>
+      </a>
+      <div class="product-body">
+        <div class="product-cat">{{ product.category.name }}</div>
+        <a href="{% url 'product_detail' product.slug %}" class="product-name">{{ product.name }}</a>
+        <div class="product-price-row">
+          <div>
+            <span class="price">${{ product.price }}</span>
+            {% if product.original_price %}<span class="price-old">${{ product.original_price }}</span>{% endif %}
+          </div>
+          {% if product.in_stock %}
+          <a href="{% url 'add_to_cart' product.id %}" class="add-btn">+ Add</a>
+          {% else %}<span style="color:var(--muted);font-size:0.8rem">Out of stock</span>{% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+{% if on_sale %}
+<div style="max-width:1280px;margin:0 auto;padding:0 24px 60px">
+  <div class="sale-banner">
+    <div>
+      <h2>🔥 Hot Deals This Week</h2>
+      <p>Up to 40% off on selected items. Limited time offer!</p>
+    </div>
+    <a href="{% url 'products' %}" class="btn-primary" style="white-space:nowrap">Shop Deals →</a>
+  </div>
+</div>
+{% endif %}
+
+<div style="background:white;padding:60px 24px">
+  <div class="section" style="padding:0">
+    <div style="text-align:center;margin-bottom:48px">
+      <h2 class="section-title">Why Choose <span>FreshMart?</span></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="icon">🌱</div><h3>100% Fresh Produce</h3><p>Sourced daily from local farms and trusted suppliers for guaranteed freshness.</p></div>
+      <div class="feature-card"><div class="icon">🚚</div><h3>Fast Delivery</h3><p>Same-day delivery available. Get your groceries in as little as 2 hours.</p></div>
+      <div class="feature-card"><div class="icon">💰</div><h3>Best Prices</h3><p>We price-match competitors and offer weekly deals so you always save.</p></div>
+      <div class="feature-card"><div class="icon">♻️</div><h3>Eco Friendly</h3><p>Sustainable packaging and carbon-neutral delivery for a greener tomorrow.</p></div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
